@@ -502,9 +502,15 @@ main{padding-bottom:72px;scroll-margin-top:calc(var(--head-h) + 20px)}
 
    Le bandeau reprend l'en-tête d'un prix dans l'app : fond teinté de l'accent
    du concours à 10 %, contour à 30 %, et l'équerre de marque dans l'accent
-   lui-même (cf. « Équerre de marque »). */
+   lui-même (cf. « Équerre de marque »).
+
+   Le texte est centré, comme partout sur le site. Sur écran large, le bloc de
+   texte réserve à droite la place du logo (64 px + 20 px d'écart) : il est
+   ainsi centré sur tout le bandeau, pas seulement à côté du logo. Sur mobile,
+   cette réserve mangerait un tiers de la largeur : le texte se centre alors
+   dans la place qui reste. */
 .award-hero{position:relative;display:flex;align-items:center;gap:20px;
-  text-align:left;margin-top:20px;padding:20px 24px;
+  margin-top:20px;padding:20px 24px;
   --accent-mark:var(--accent,var(--brand));
   --edge:color-mix(in srgb,var(--accent-mark) 30%,var(--bg));
   background:color-mix(in srgb,var(--accent-mark) 10%,var(--bg));
@@ -514,12 +520,13 @@ main{padding-bottom:72px;scroll-margin-top:calc(var(--head-h) + 20px)}
   padding:8px;border:1px solid var(--line)}
 .award-hero-logo img{display:block;width:100%;height:auto;object-fit:contain}
 .award-hero .eyebrow{color:var(--accent,var(--brand))}
-.award-hero-copy{min-width:0;flex:1}
+.award-hero-copy{min-width:0;flex:1;padding-inline-end:84px}
 .award-hero h1{max-width:none;margin:0;font-size:clamp(1.35rem,1.1rem + 1.3vw,2rem)}
-.award-hero .lede{margin:8px 0 0;font-size:.95rem}
+.award-hero .lede{margin:8px auto 0;font-size:.95rem}
 .award-hero .eyebrow{margin-bottom:5px;font-size:.65rem}
 @media (max-width:559px){
   .award-hero{gap:12px;padding:16px}
+  .award-hero-copy{padding-inline-end:0}
   .award-hero-logo{width:44px;flex-basis:44px;padding:4px}
   .award-hero .eyebrow{display:none}
   .award-hero .lede{font-size:.85rem}
